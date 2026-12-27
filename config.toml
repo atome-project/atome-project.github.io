@@ -1,0 +1,20 @@
+base_url = "https://atome-project.org"
+title = "ATOME Project"
+description = "Formally verified, GPU-accelerated nuclear reactor physics, Monte Carlo transport, and relativistic ray tracing."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[markdown]
+smart_punctuation = false
+
+[markdown.highlighting]
+style = "inline"
+theme = "nord"
+
+[extra]
+org_url = "https://github.com/atome-project"
+version = "0.2.0"
+license_code = "MIT"
+license_docs = "CC-BY-4.0"

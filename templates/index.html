@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <span class="eyebrow">Open-Source · Formally Verified · GPU-Native</span>
+  <h1>Nuclear reactor physics engineered for mathematical rigor and single-GPU speed.</h1>
+  <p class="lead">
+    ATOME unifies an OxCaml nuclear data compiler, Rust + CUDA deterministic and Monte Carlo solvers,
+    and relativistic ray tracing under a 5-layer formal verification stack spanning Rocq, Creusot/Why3,
+    Kani, symbolic C++20 op-graphs, and live GPU sanitizer checks.
+  </p>
+  <div class="cta-row">
+    <a class="btn primary" href="{{ get_url(path='/get-started/') }}">Get started with v{{ config.extra.version }}</a>
+    <a class="btn" href="{{ get_url(path='/benchmarks/') }}">View verified benchmarks</a>
+    <a class="btn" href="{{ get_url(path='/verification/') }}">Inspect proof stack</a>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="grid">
+    <div class="card">
+      <div class="metric-value">0.748 s</div>
+      <div class="metric-label">Full-core 919-SA Superphénix 33G solve on Blackwell <code>sm_120</code> (live JEFF-3.3)</div>
+    </div>
+    <div class="card">
+      <div class="metric-value">+22.9 pcm</div>
+      <div class="metric-label">Native OxCaml <code>--no-njoy</code> vs. NJOY2016 parity on 3D Superphénix 33G</div>
+    </div>
+    <div class="card">
+      <div class="metric-value">133</div>
+      <div class="metric-label">Audited Rocq headline theorems across <code>atome-core</code> (60) and <code>atome-nuclear</code> (73)</div>
+    </div>
+    <div class="card">
+      <div class="metric-value">58.74 s</div>
+      <div class="metric-label">4K (3840×2160, 512 spp) Kerr black-hole hero render on A100-SXM4-40GB (72.3 Mrays/s)</div>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>Ecosystem Overview</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3><code>atome-ndgen</code> — Nuclear Data</h3>
+      <p>Phantom-typed OxCaml compiler replacing legacy Fortran data plumbing. Native <code>RECONR</code>, <code>BROADR</code>, <code>PURR</code>, <code>GROUPR</code>, <code>ERRORR</code>, <code>THERMR</code> (MF=7), and 1968G→33G ECCO condensation into SHA-256-sealed Schema 3.0.0 HDF5 bundles.</p>
+    </div>
+    <div class="card">
+      <h3><code>atome-nuclear</code> — Core Physics</h3>
+      <p>14-crate Rust &amp; CUDA engine covering Hex-Z/XYZ/RZ SP3 &amp; P1, Trigonal-Z NEM, 3D DGFEM-P1, 2D/1D MOC with mixed BCs, Tone/Carlvik resonance self-shielding, 180-nuclide CRAM-16 depletion, PCQM kinetics, and wire-wrapped subchannel TH.</p>
+    </div>
+    <div class="card">
+      <h3><code>atome-mc</code> &amp; <code>atome-astro</code></h3>
+      <p>Zero-spill CUDA Monte Carlo transport (96 B/particle persistent SoA, deterministic reduction) powering both continuous-energy neutronics and relativistic Kerr black-hole GRRT rendering.</p>
+    </div>
+    <div class="card">
+      <h3><code>atome-core</code> &amp; <code>atome-proof-layering</code></h3>
+      <p>Physics-agnostic verified numeric primitives (Rocq + Flocq + Interval, Creusot/Why3, Kani CBMC) and a standalone 3-layer verification demonstrator with zero external dependencies.</p>
+    </div>
+  </div>
+</section>
+{% endblock content %}
