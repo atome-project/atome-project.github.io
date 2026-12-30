@@ -10,7 +10,7 @@
 2. **Architecture (`/architecture/`)** — Multi-repository layout (`atome-core`, `atome-ndgen`, `atome-nuclear`, `atome-mc`, `atome-astro`, `atome-results`, `atome-proof-layering`, `atome-ci-images`), OxCaml → Rust → CUDA pipeline.
 3. **Verification (`/verification/`)** — 5-layer proof stack diagram (Rocq/Flocq/Interval, Creusot/Why3, Kani CBMC, `ExprDag` opgraph, `CheckedLaunch` + Faial + `compute-sanitizer`), TCB boundaries, zero `#[trusted]` production policy.
 4. **Benchmarks (`/benchmarks/`)** — Superphénix 919-SA 33G (`0.748 s` Blackwell, 93-replica BEPU), NJOY-free `atome-ndgen` parity (`+22.9 pcm` SPX, OpenMC CE+URR), C5G7 2D heterogeneous 7G, VERA P1–P5 & MIT BEAVRS, Interstellar Kerr black hole (A100 `3840x2160` 512 spp in `58.74 s`, 360-frame 1080p orbit at `73.9 Mrays/s`).
-5. **Publications (`/publications/`)** — Three preprints (`atome_paper`, `atome_verification_paper`, `atome_mc_paper`) + Superphénix monograph, BibTeX entries, provenance & Software Heritage / Zenodo roadmap.
+5. **Publications (`/publications/`)** — Three preprints (`a-gpu-native-fast-reactor-multiphysics-solver-with-formally-verified-numerical-kernels`, `a-multi-layer-formal-verification-strategy-for-gpu-native-reactor-multiphysics-and-certified-mixed-precision-kernels`, `atome-mc-an-event-based-blackwell-gpu-continuous-energy-monte-carlo-transport-engine-on-jeff-3-3-4-0`) + Superphénix monograph, BibTeX entries, provenance & Software Heritage / Zenodo roadmap.
 6. **Get Started (`/get-started/`)** — `v0.2.0` quick-start commands across repos, toolchain matrix, MIT/CC-BY-4.0 licenses, contributing links.
 
 ## 3. Visual System
