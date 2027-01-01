@@ -15,6 +15,7 @@ The ATOME ecosystem is partitioned into decoupled, independently verifiable repo
 | [`atome-nuclear`](https://github.com/atome-project/atome-nuclear) | `v0.2.0` · 15 crates, 13 on crates.io | Nuclear/fusion engine: SP3/P1, NEM, DGFEM-P1, MOC, CRAM-16, PCQM, subchannel TH, `atome-sdk`/`cli`/`cuda`. |
 | [`atome-astro`](https://github.com/atome-project/atome-astro) | `v0.2.0` · 4 crates, Rust/CUDA | Schwarzschild/Kerr GRRT, cosmological lensing, LBVH/SPH/VolRT galaxies, and stellar transients. |
 | [`atome-results`](https://github.com/atome-project/atome-results) | `v0.2.0` · 12 crates, 8 PDFs | Benchmarks, dual-oracle validation, scorecards (`PASS=26, FAIL=0`), and Typst reports. |
+| [`atome-specs`](https://github.com/atome-project/atome-specs) | `v0.2.0` · Typst, 2 PDFs | Continuous physics (`ATOME-SPEC-01`) and numerics/API (`ATOME-SPEC-02`) specifications. |
 | [`atome-proof-layering`](https://github.com/atome-project/atome-proof-layering) | Standalone · Rocq/Creusot/Kani/C++20 | Self-contained 3-layer formal verification demonstrator. |
 | [`atome-ci-images`](https://github.com/atome-project/atome-ci-images) | Docker · GHCR containers | Version-pinned CI images (`rocq:9.3.1`, `creusot-why3:0.16`, `faial-drf:2026.12`, `kani`). |
 
