@@ -3,38 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page is defined and page.title %}{{ page.title }} · {{ config.title }}{% elif section is defined and section.title %}{{ section.title }} · {{ config.title }}{% else %}{{ config.title }}{% endif %}</title>
-  <meta name="description" content="{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
-  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='img/logo.svg') }}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  {% set page_title %}{% if page is defined and page.title %}{{ page.title }} — {{ config.title }}{% elif section is defined and section.title %}{{ section.title }} — {{ config.title }}{% else %}{{ config.title }}{% endif %}{% endset %}
+  {% set page_desc %}{% if page is defined and page.description %}{{ page.description }}{% elif section is defined and section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}{% endset %}
+  {% set canonical = current_url | default(value=config.base_url) %}
+  <title>{{ page_title | trim }}</title>
+  <meta name="description" content="{{ page_desc | trim }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:title" content="{{ page_title | trim }}">
+  <meta property="og:description" content="{{ page_desc | trim }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonical }}">
+  <link rel="icon" href="{{ get_url(path='favicon.ico') }}?v=2" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path='favicon-32x32.png') }}?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ get_url(path='favicon-16x16.png') }}?v=2">
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='img/logo_atome_icon.svg') }}?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ get_url(path='apple-touch-icon.png') }}?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ get_url(path='css/style.css') }}">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-bar">
-      <a class="brand" href="{{ get_url(path='/') }}">
-        <img src="{{ get_url(path='img/logo.svg') }}" alt="ATOME logo">
-        <span>ATOME Project</span>
-      </a>
+  <div class="container">
+    <header class="site-header">
+      <div class="brand-row">
+        <a class="brand" href="{{ get_url(path='/') }}">
+          <img class="brand-logo" src="{{ get_url(path='img/logo_atome_horizontal.svg') }}" width="182" height="32" alt="ATOME Project">
+        </a>
+        <span class="version-tag mono">v{{ config.extra.version }}</span>
+      </div>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="{{ get_url(path='/architecture/') }}">Architecture</a>
-        <a href="{{ get_url(path='/verification/') }}">Verification</a>
-        <a href="{{ get_url(path='/benchmarks/') }}">Benchmarks</a>
-        <a href="{{ get_url(path='/publications/') }}">Publications</a>
-        <a href="{{ get_url(path='/get-started/') }}">Get Started</a>
-        <a href="{{ config.extra.org_url }}">GitHub ↗</a>
+        {% set p = current_path | default(value="/") %}
+        <a href="{{ get_url(path='/architecture/') }}"{% if p == "/architecture/" %} class="active" aria-current="page"{% endif %}>Architecture</a>
+        <a href="{{ get_url(path='/verification/') }}"{% if p == "/verification/" %} class="active" aria-current="page"{% endif %}>Verification</a>
+        <a href="{{ get_url(path='/benchmarks/') }}"{% if p == "/benchmarks/" %} class="active" aria-current="page"{% endif %}>Benchmarks</a>
+        <a href="{{ get_url(path='/docs/') }}"{% if p == "/docs/" %} class="active" aria-current="page"{% endif %}>Docs</a>
+        <a href="{{ get_url(path='/publications/') }}"{% if p == "/publications/" %} class="active" aria-current="page"{% endif %}>Publications</a>
+        <a href="{{ get_url(path='/cite/') }}"{% if p == "/cite/" %} class="active" aria-current="page"{% endif %}>Cite</a>
+        <a href="{{ get_url(path='/get-started/') }}"{% if p == "/get-started/" %} class="active" aria-current="page"{% endif %}>Get Started</a>
+        <a href="{{ config.extra.org_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    {% block content %}{% endblock content %}
-  </main>
+    <main>
+      {% block content %}{% endblock content %}
+    </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>ATOME Project · v{{ config.extra.version }} · Code {{ config.extra.license_code }} · Docs {{ config.extra.license_docs }}</span>
-      <span><a href="{{ config.extra.org_url }}">github.com/atome-project</a></span>
-    </div>
-  </footer>
+    <footer class="site-footer">
+      <span>ATOME Project · v{{ config.extra.version }} · {{ config.extra.license_code }} (code) · {{ config.extra.license_docs }} (docs)</span>
+      <span><a href="mailto:{{ config.extra.contact_email }}">{{ config.extra.contact_email }}</a> · <a href="{{ config.extra.org_url }}" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="{{ config.extra.crates_url }}" target="_blank" rel="noopener noreferrer">crates.io</a></span>
+    </footer>
+  </div>
 </body>
 </html>

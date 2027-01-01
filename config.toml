@@ -1,6 +1,6 @@
 base_url = "https://atome-project.org"
 title = "ATOME Project"
-description = "Formally verified, GPU-accelerated nuclear reactor physics, Monte Carlo transport, and relativistic ray tracing."
+description = "Open-source, formally verified, GPU-native scientific simulation ecosystem in Rust, CUDA, and OxCaml — nuclear reactor multiphysics, Monte Carlo transport, and relativistic astrophysics."
 default_language = "en"
 compile_sass = false
 build_search_index = false
@@ -8,13 +8,17 @@ generate_feeds = false
 
 [markdown]
 smart_punctuation = false
+external_links_target_blank = true
+external_links_no_referrer = true
 
 [markdown.highlighting]
 style = "inline"
-theme = "nord"
+theme = "github-light"
 
 [extra]
 org_url = "https://github.com/atome-project"
+crates_url = "https://crates.io/teams/github:atome-project:atome-project"
+contact_email = "contact@atome-project.org"
 version = "0.2.0"
 license_code = "MIT"
 license_docs = "CC-BY-4.0"

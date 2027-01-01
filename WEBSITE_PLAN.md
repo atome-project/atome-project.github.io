@@ -1,23 +1,28 @@
 # ATOME Project Website Plan (`atome-project.org`)
 
 ## 1. Goals
-- Present the ATOME open-source scientific computing ecosystem clearly to reactor physicists, formal-methods researchers, and GPU engineers.
-- Publish strictly live, verified benchmark and proof counts pulled from CI and Drive-archived logs (never placeholder or unverified claims).
-- Keep the site fast, static, zero-JS-framework, accessible, and light/dark theme adaptive via **Zola `0.23.6`**.
+- Present the frozen `v0.2.0` ATOME open-source scientific computing ecosystem clearly to reactor physicists, formal-methods researchers, and GPU engineers.
+- Publish strictly live, verified benchmark and proof counts pulled from `v0.2.0` tags, CI, and archived scorecards (no placeholder or unverified claims).
+- Keep the site ultra-fast, static, zero-JS, accessible, and strictly light-mode via **Zola `0.23.6`**.
 
-## 2. Information Architecture (6 Sections)
-1. **Home (`/`)** — Positioning, headline verified metrics (Superphénix GPU speed, NJOY-free parity, 5-layer proof stack, Interstellar GRRT A100/L4), ecosystem cards.
-2. **Architecture (`/architecture/`)** — Multi-repository layout (`atome-core`, `atome-ndgen`, `atome-nuclear`, `atome-mc`, `atome-astro`, `atome-results`, `atome-proof-layering`, `atome-ci-images`), OxCaml → Rust → CUDA pipeline.
-3. **Verification (`/verification/`)** — 5-layer proof stack diagram (Rocq/Flocq/Interval, Creusot/Why3, Kani CBMC, `ExprDag` opgraph, `CheckedLaunch` + Faial + `compute-sanitizer`), TCB boundaries, zero `#[trusted]` production policy.
-4. **Benchmarks (`/benchmarks/`)** — Superphénix 919-SA 33G (`0.748 s` Blackwell, 93-replica BEPU), NJOY-free `atome-ndgen` parity (`+22.9 pcm` SPX, OpenMC CE+URR), C5G7 2D heterogeneous 7G, VERA P1–P5 & MIT BEAVRS, Interstellar Kerr black hole (A100 `3840x2160` 512 spp in `58.74 s`, 360-frame 1080p orbit at `73.9 Mrays/s`).
-5. **Publications (`/publications/`)** — Three preprints (`a-gpu-native-fast-reactor-multiphysics-solver-with-formally-verified-numerical-kernels`, `a-multi-layer-formal-verification-strategy-for-gpu-native-reactor-multiphysics-and-certified-mixed-precision-kernels`, `atome-mc-an-event-based-blackwell-gpu-continuous-energy-monte-carlo-transport-engine-on-jeff-3-3-4-0`) + Superphénix monograph, BibTeX entries, provenance & Software Heritage / Zenodo roadmap.
-6. **Get Started (`/get-started/`)** — `v0.2.0` quick-start commands across repos, toolchain matrix, MIT/CC-BY-4.0 licenses, contributing links.
+## 2. Information Architecture (8 Sections)
+1. **Home (`/`)** — Positioning, **Papers** section first (empty placeholder until preprints are live), verified `v0.2.0` highlights table, ecosystem repository index.
+2. **Architecture (`/architecture/`)** — Multi-repository layout (`atome-core`, `atome-ndgen`, `atome-mc`, `atome-nuclear`, `atome-astro`, `atome-results`, `atome-proof-layering`, `atome-ci-images`), ASCII data flow, OxCaml → Rust → CUDA pipeline.
+3. **Verification (`/verification/`)** — 5-layer proof stack table, per-repository proof ledger (separating the 4 verified production repos + `atome-ndgen` from `atome-proof-layering`), TCB boundaries and explicit non-goals.
+4. **Benchmarks (`/benchmarks/`)** — Superphénix 919-SA 33G (`0.748 s` Blackwell `sm_120`, 93-replica BEPU), OpenMC `0.15.3` CE (`3.02B` histories, `DGFEM-P1` `-0.17 pcm`), C5G7 2D, BEAVRS, Apple M2 CPU Pass 3 PMU & NVIDIA L4 Pass 2 microbenchmarks, and A100 Kerr GRRT (`58.74 s` 4K).
+5. **Technical Docs (`/docs/`)** — Inline browser links to the `5` selected `v0.2.0` PDFs hosted in `static/docs/v0.2.0/` (`ATOME-SPEC-01`, `ATOME-SPEC-02`, `ATOME-GUIDE-01`, `ATOME-BENCH-01`, and `ATOME-STUDY-MC`).
+6. **Publications (`/publications/`)** — Kept empty until preprints/arXiv/HAL links are live (links to `/cite/` for software citation).
+7. **How to Cite (`/cite/`)** — Dedicated software citation page with BibTeX & Typst Hayagriva key `atome-project2026`, GitHub org link, and crates.io team link.
+8. **Get Started (`/get-started/`)** — All `17` published `0.2.0` crates on crates.io (`github:atome-project:atome-project`), pinned `v0.2.0` sibling clone commands, local verification suites, toolchain matrix, MIT/CC-BY-4.0 licenses.
 
-## 3. Visual System
-- **Aesthetic:** Technical-editorial scientific monograph (deep slate-navy `#0b1020` / `#f8fafc`, crisp indigo-cyan accent `#2563eb` / `#38bdf8`, amber warning accent `#d97706`, hairline borders).
-- **Typography:** System geometric sans (`Inter`, `-apple-system`, sans-serif) for prose and display; monospace (`JetBrains Mono`, `ui-monospace`) for metrics, code, and tables.
-- **Responsive:** CSS Grid with graceful single-column collapse below `768px`, no horizontal overflow, sticky translucent header with light/dark CSS `color-scheme` support.
+## 3. Visual System (Almost Web 1.0, Light Default)
+- **Aesthetic:** Plain academic hypertext monograph on pure light mode (`#ffffff` background, `#111111` ink, `#0033cc` underlined links, `#f6f6f4` code/table header surface, `#cccccc` hairline rules). Zero gradients, zero drop shadows, zero dark-mode override, zero JavaScript.
+- **Branding:** Authentic paper-template engraved SVGs (`static/img/logo_atome_horizontal.svg` in header, `static/img/logo_atome_icon.svg` as favicon).
+- **Typography:** **Atkinson Hyperlegible** (Google Fonts) for body prose; **JuliaMono** (jsDelivr WOFF2) for code and tabular numbers.
+- **Syntax Highlighting:** Zola `0.23.6` Giallo with `theme = "github-light"` (`style = "inline"`).
+- **Layout:** Centered `860px` single-column layout; horizontal table scrolling enabled below `720px`.
 
 ## 4. Deployment
-- GitHub Actions workflow (`.github/workflows/deploy.yml`) builds with Zola and deploys to GitHub Pages.
-- Custom domain target: `atome-project.org` (configure `CNAME` once DNS is locked).
+- GitHub Actions workflow (`.github/workflows/deploy.yml`) downloads pinned **Zola `0.23.6`**, runs `zola check && zola build`, and deploys `public/` to GitHub Pages.
+- Custom domain: **`atome-project.org`** (`static/CNAME`). Enable GitHub Pages (`Source: GitHub Actions`), set the custom domain, configure apex `A` records + HTTPS in repository settings.
+- Contact email: **`contact@atome-project.org`** (footer, `/cite/`, and `/get-started/`).

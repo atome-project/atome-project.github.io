@@ -1,60 +1,153 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero">
-  <span class="eyebrow">Open-Source · Formally Verified · GPU-Native</span>
-  <h1>Nuclear reactor physics engineered for mathematical rigor and single-GPU speed.</h1>
-  <p class="lead">
-    ATOME unifies an OxCaml nuclear data compiler, Rust + CUDA deterministic and Monte Carlo solvers,
-    and relativistic ray tracing under a 5-layer formal verification stack spanning Rocq, Creusot/Why3,
-    Kani, symbolic C++20 op-graphs, and live GPU sanitizer checks.
-  </p>
-  <div class="cta-row">
-    <a class="btn primary" href="{{ get_url(path='/get-started/') }}">Get started with v{{ config.extra.version }}</a>
-    <a class="btn" href="{{ get_url(path='/benchmarks/') }}">View verified benchmarks</a>
-    <a class="btn" href="{{ get_url(path='/verification/') }}">Inspect proof stack</a>
-  </div>
-</section>
+<h1>ATOME Project</h1>
+<p class="lead">
+  Open-source, formally verified, GPU-native scientific simulation ecosystem in
+  <strong>Rust</strong>, <strong>CUDA</strong>, and <strong>OxCaml</strong> —
+  spanning reusable numerical and Monte Carlo substrates, nuclear reactor multiphysics,
+  and relativistic astrophysics.
+</p>
 
-<section class="section-block">
-  <div class="grid">
-    <div class="card">
-      <div class="metric-value">0.748 s</div>
-      <div class="metric-label">Full-core 919-SA Superphénix 33G solve on Blackwell <code>sm_120</code> (live JEFF-3.3)</div>
-    </div>
-    <div class="card">
-      <div class="metric-value">+22.9 pcm</div>
-      <div class="metric-label">Native OxCaml <code>--no-njoy</code> vs. NJOY2016 parity on 3D Superphénix 33G</div>
-    </div>
-    <div class="card">
-      <div class="metric-value">133</div>
-      <div class="metric-label">Audited Rocq headline theorems across <code>atome-core</code> (60) and <code>atome-nuclear</code> (73)</div>
-    </div>
-    <div class="card">
-      <div class="metric-value">58.74 s</div>
-      <div class="metric-label">4K (3840×2160, 512 spp) Kerr black-hole hero render on A100-SXM4-40GB (72.3 Mrays/s)</div>
-    </div>
-  </div>
-</section>
+<p class="quick-links">
+  <a href="{{ get_url(path='/get-started/') }}">Get started (v{{ config.extra.version }})</a>
+  · <a href="{{ get_url(path='/architecture/') }}">Architecture</a>
+  · <a href="{{ get_url(path='/verification/') }}">Verification</a>
+  · <a href="{{ get_url(path='/benchmarks/') }}">Benchmarks</a>
+  · <a href="{{ get_url(path='/docs/') }}">Docs</a>
+  · <a href="{{ get_url(path='/publications/') }}">Publications</a>
+  · <a href="{{ get_url(path='/cite/') }}">Cite</a>
+  · <a href="{{ config.extra.org_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+  · <a href="{{ config.extra.crates_url }}" target="_blank" rel="noopener noreferrer">crates.io (17 crates)</a>
+</p>
 
-<section class="section-block">
-  <h2>Ecosystem Overview</h2>
-  <div class="grid-2">
-    <div class="card">
-      <h3><code>atome-ndgen</code> — Nuclear Data</h3>
-      <p>Phantom-typed OxCaml compiler replacing legacy Fortran data plumbing. Native <code>RECONR</code>, <code>BROADR</code>, <code>PURR</code>, <code>GROUPR</code>, <code>ERRORR</code>, <code>THERMR</code> (MF=7), and 1968G→33G ECCO condensation into SHA-256-sealed Schema 3.0.0 HDF5 bundles.</p>
-    </div>
-    <div class="card">
-      <h3><code>atome-nuclear</code> — Core Physics</h3>
-      <p>14-crate Rust &amp; CUDA engine covering Hex-Z/XYZ/RZ SP3 &amp; P1, Trigonal-Z NEM, 3D DGFEM-P1, 2D/1D MOC with mixed BCs, Tone/Carlvik resonance self-shielding, 180-nuclide CRAM-16 depletion, PCQM kinetics, and wire-wrapped subchannel TH.</p>
-    </div>
-    <div class="card">
-      <h3><code>atome-mc</code> &amp; <code>atome-astro</code></h3>
-      <p>Zero-spill CUDA Monte Carlo transport (96 B/particle persistent SoA, deterministic reduction) powering both continuous-energy neutronics and relativistic Kerr black-hole GRRT rendering.</p>
-    </div>
-    <div class="card">
-      <h3><code>atome-core</code> &amp; <code>atome-proof-layering</code></h3>
-      <p>Physics-agnostic verified numeric primitives (Rocq + Flocq + Interval, Creusot/Why3, Kani CBMC) and a standalone 3-layer verification demonstrator with zero external dependencies.</p>
-    </div>
-  </div>
-</section>
+<h2>Papers</h2>
+<p class="note">
+  No papers are published yet. Preprints and arXiv links will appear here first once live
+  (see <a href="{{ get_url(path='/publications/') }}">Publications</a>, or
+  <a href="{{ get_url(path='/cite/') }}">How to Cite</a> to reference the <code>v{{ config.extra.version }}</code> software release).
+</p>
+
+<h2>Verified v{{ config.extra.version }} Highlights</h2>
+<table>
+  <colgroup>
+    <col style="width: 35%">
+    <col style="width: 28%">
+    <col style="width: 37%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Metric</th>
+      <th>Scope / Hardware</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Full-core Superphénix 33G (SP3)</td>
+      <td>Blackwell <code>sm_120</code>, live JEFF-3.3</td>
+      <td><strong>0.748&nbsp;s</strong> (2.40e-14 CPU–GPU parity)</td>
+    </tr>
+    <tr>
+      <td>3D DGFEM-P1 S<sub>N</sub> S<sub>4</sub>P<sub>3</sub> vs. OpenMC CE</td>
+      <td>CMP, Tri(2)×40L, 3.02B&nbsp;hist.</td>
+      <td><strong>-0.17&nbsp;pcm</strong> (0.43% C<sub>3</sub> MOX RMS)</td>
+    </tr>
+    <tr>
+      <td>Native OxCaml <code>--no-njoy</code> vs. NJOY2016</td>
+      <td>3D 919-SA Superphénix 33G</td>
+      <td><strong>+22.9&nbsp;pcm</strong> (6.6× faster build)</td>
+    </tr>
+    <tr>
+      <td>Production formal verification</td>
+      <td>4 verified repos (<code>v0.2.0</code>)</td>
+      <td>38 Rocq (551&nbsp;Qed.), 621 Creusot, 121 Kani</td>
+    </tr>
+    <tr>
+      <td>GPU register-spill audit</td>
+      <td>NVIDIA L4 (<code>sm_89</code>), 22 <code>.cu</code> files</td>
+      <td><strong>234/234</strong> entry points at 0&nbsp;B spills</td>
+    </tr>
+    <tr>
+      <td>Kerr black-hole GRRT (4K)</td>
+      <td>A100-40GB, 3840×2160, 512&nbsp;spp</td>
+      <td><strong>58.74&nbsp;s</strong> (72.30&nbsp;Mrays/s, 0-ULP)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Ecosystem Index</h2>
+<table>
+  <colgroup>
+    <col style="width: 23%">
+    <col style="width: 9%">
+    <col style="width: 24%">
+    <col style="width: 44%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Repository</th>
+      <th>Tag</th>
+      <th>Stack</th>
+      <th>Summary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://github.com/atome-project/atome-core" target="_blank" rel="noopener noreferrer"><code>atome-core</code></a></td>
+      <td class="nowrap"><code>v0.2.0</code></td>
+      <td>Rust, Rocq, Creusot, Kani</td>
+      <td>Physics-agnostic verified numerical foundation (4 crates on crates.io).</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/atome-project/atome-ndgen" target="_blank" rel="noopener noreferrer"><code>atome-ndgen</code></a></td>
+      <td class="nowrap"><code>v0.2.0</code></td>
+      <td>OxCaml <code>5.4.0+ox</code></td>
+      <td>Native ENDF-6 compiler emitting SHA-256-sealed Schema <code>3.0.0</code> / <code>3.0.0-ce</code> HDF5.</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/atome-project/atome-mc" target="_blank" rel="noopener noreferrer"><code>atome-mc</code></a></td>
+      <td class="nowrap"><code>v0.2.0</code></td>
+      <td>Rust, CUDA, Rocq, Creusot</td>
+      <td>Physics-agnostic verified Monte Carlo substrate (96&nbsp;B/particle SoA).</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/atome-project/atome-nuclear" target="_blank" rel="noopener noreferrer"><code>atome-nuclear</code></a></td>
+      <td class="nowrap"><code>v0.2.0</code></td>
+      <td>Rust, CUDA, Rocq, Creusot</td>
+      <td>15-crate nuclear and fusion physics engine (13 crates on crates.io).</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/atome-project/atome-astro" target="_blank" rel="noopener noreferrer"><code>atome-astro</code></a></td>
+      <td class="nowrap"><code>v0.2.0</code></td>
+      <td>Rust, CUDA, Rocq, Creusot</td>
+      <td>Verified GRRT, cosmological lensing, LBVH/SPH galaxies, and stellar transients.</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/atome-project/atome-results" target="_blank" rel="noopener noreferrer"><code>atome-results</code></a></td>
+      <td class="nowrap"><code>v0.2.0</code></td>
+      <td>Rust, Typst</td>
+      <td>12-crate studies workspace, scorecards (<code>PASS=26, FAIL=0</code>), 8 Typst reports.</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/atome-project/atome-proof-layering" target="_blank" rel="noopener noreferrer"><code>atome-proof-layering</code></a></td>
+      <td class="nowrap">—</td>
+      <td>Rocq, Creusot, Kani, C++20</td>
+      <td>Standalone 3-layer formal verification demonstrator.</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/atome-project/atome-ci-images" target="_blank" rel="noopener noreferrer"><code>atome-ci-images</code></a></td>
+      <td class="nowrap">—</td>
+      <td>Docker, GHCR</td>
+      <td>Version-pinned CI containers (<code>rocq:9.3.1</code>, <code>creusot-why3:0.16</code>, <code>faial-drf:2026.12</code>, <code>kani</code>).</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="note">
+  <strong>Release status:</strong> All six software repositories are frozen and tagged at
+  <code>v0.2.0</code>; 17 Rust crates are published on
+  <a href="{{ config.extra.crates_url }}" target="_blank" rel="noopener noreferrer">crates.io</a>. See
+  <a href="{{ get_url(path='/publications/') }}">Publications</a> for preprint status and
+  <a href="{{ get_url(path='/verification/') }}">Verification</a> for explicit TCB boundaries.
+</p>
 {% endblock content %}
