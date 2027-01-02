@@ -20,11 +20,32 @@
   · <a href="{{ config.extra.crates_url }}" target="_blank" rel="noopener noreferrer">crates.io (17 crates)</a>
 </p>
 
-<h2>Papers</h2>
+<h2>Publications</h2>
+<table>
+  <colgroup>
+    <col style="width: 19%">
+    <col style="width: 57%">
+    <col style="width: 24%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Title</th>
+      <th>Archive (Latest)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="nowrap"><code>ATOME-REPORT-01</code></td>
+      <td>Multiphysics Verification and Full-Core Simulation of the Superphénix Fast Reactor — U.&nbsp;Gosso</td>
+      <td class="nowrap"><a href="https://doi.org/10.5281/zenodo.25893612" target="_blank" rel="noopener noreferrer">Zenodo&nbsp;DOI</a></td>
+    </tr>
+  </tbody>
+</table>
 <p class="note">
-  No papers are published yet. Preprints and arXiv links will appear here first once live
-  (see <a href="{{ get_url(path='/publications/') }}">Publications</a>, or
-  <a href="{{ get_url(path='/cite/') }}">How to Cite</a> to reference the <code>v{{ config.extra.version }}</code> software release).
+  Zenodo concept DOI (always resolves to the latest version). See
+  <a href="{{ get_url(path='/publications/') }}">Publications</a> for scope and reproduction links, or
+  <a href="{{ get_url(path='/cite/') }}">How to Cite</a> for BibTeX and Typst entries.
 </p>
 
 <h2>Verified v{{ config.extra.version }} Highlights</h2>
@@ -153,7 +174,7 @@
   <strong>Release status:</strong> All six software repositories are frozen and tagged at
   <code>v0.2.0</code>; 17 Rust crates are published on
   <a href="{{ config.extra.crates_url }}" target="_blank" rel="noopener noreferrer">crates.io</a>. See
-  <a href="{{ get_url(path='/publications/') }}">Publications</a> for preprint status and
+  <a href="{{ get_url(path='/publications/') }}">Publications</a> for published reports and preprints and
   <a href="{{ get_url(path='/verification/') }}">Verification</a> for explicit TCB boundaries.
 </p>
 {% endblock content %}
