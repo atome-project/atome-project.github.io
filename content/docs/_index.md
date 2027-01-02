@@ -18,7 +18,7 @@ These PDF documents accompany the frozen `v0.2.0` release. All links open inline
 
 | ID | Title | Ver. | Size | PDF |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ATOME-STUDY-MC`** | Continuous-Energy Monte Carlo Verification Study (proof ledger, 0-ULP parity, Tier 1–3 decks, M2 PMU, L4 `sm_89` silicon cert & toy-fallback gap disclosure) | `v0.2.0` | 9&nbsp;pp&nbsp;·&nbsp;428&nbsp;KB | <a href="/docs/v0.2.0/atome-study-mc.pdf" target="_blank" rel="noopener noreferrer">PDF</a> |
+| **`ATOME-STUDY-MC`** | Continuous-Energy Monte Carlo Verification Study (proof ledger, 0-ULP parity, Tier 1–3 decks, M2 PMU, L4 `sm_89` silicon cert & toy-fallback gap disclosure) | `v0.2.0` | 9&nbsp;pp&nbsp;·&nbsp;430&nbsp;KB | <a href="/docs/v0.2.0/atome-study-mc.pdf" target="_blank" rel="noopener noreferrer">PDF</a> |
 
 ## Notes
 
